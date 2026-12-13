@@ -1,0 +1,6 @@
+.env
+nexus.db
+.venv/
+*.db-*
+__pycache__/
+.vercel

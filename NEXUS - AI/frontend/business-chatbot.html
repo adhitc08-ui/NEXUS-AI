@@ -4,329 +4,100 @@
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
 <title>Nexus AI</title>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap">
 <style>
-  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+*{box-sizing:border-box;margin:0;padding:0}
+:root{color-scheme:dark;--peach:#efb588;--muted:#aaa9ae;--rule:#ffffff1c;--glass-bg:#ffffff09;--glass-border:var(--rule);--glass-blur:blur(24px);--nexus-cyan:#f6c7a5;--nexus-purple:#efad7d;--nexus-blue:#c98253;--text-primary:#f5f5f4;--text-secondary:#a8a8ad}
+html{scroll-behavior:smooth;scroll-padding-top:82px}
+body{background:#090a0c;color:var(--text-primary);font:15px 'DM Sans',Arial,sans-serif}
+button,textarea,select,input{font:inherit;color:inherit}
+button,select{cursor:pointer}
+button{background:none;border:0}
+a{color:inherit;text-decoration:none}
+:focus-visible{outline:2px solid var(--peach);outline-offset:4px}
+.wrap{width:min(92%,1480px);margin:auto}
+#mainNav{position:sticky;top:0;z-index:20;background:#090a0cf5;border-bottom:1px solid #ffffff0e}
+.bar,.brand,.links,.actions,.tools,.chips,.foot,.caption,footer .wrap{display:flex;align-items:center;gap:16px}
+.bar,.tools,.foot,footer .wrap{justify-content:space-between}
+.bar{height:72px}
+.brand{font-size:25px;font-weight:700;letter-spacing:-1.4px;gap:10px}
+.brand svg{width:27px;fill:var(--peach)}
+.links{gap:30px}
+.links a,.quick,footer{font-size:13px;color:var(--muted)}
+.links a:hover,.quick:hover,footer a:hover{color:white}
+kbd,.chips button,.label,.foot b,.pause{border:1px solid var(--rule);border-radius:6px;background:#ffffff04}
+kbd{font:11px monospace;padding:4px 7px;margin-left:5px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:22px;background:#f1f2f4;color:#151515;border-radius:8px;padding:0 17px;height:42px;font-size:13px;font-weight:600;transition:transform .2s,filter .2s;box-shadow:inset 0 1px 2px #fff9}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.1)}
+.btn span{font-size:19px;font-weight:400}
+.hero{min-height:calc(100svh - 73px);display:flex;flex-direction:column;justify-content:center;position:relative;isolation:isolate;padding:clamp(36px,6vh,96px) 0 82px}
+.copy{width:54%;position:relative;z-index:2;animation:rise .85s ease-out}
+.label{display:inline-flex;gap:12px;align-items:center;padding:6px 12px 6px 7px;color:#c0bdbb;background:#ffffff0a;font-size:11px}
+.label b{font:10px monospace;color:#f3be99;padding:5px 7px;background:#e99e6012}
+ .hero h1,.section h2{font-weight:400;letter-spacing:-.074em;line-height:1.07}
+ .hero h1{font-size:clamp(50px,6.35vw,104px);margin:28px 0}
+ .hero h1 span,.section h2 span{background:linear-gradient(105deg,#d2d2d7,#f1b383);background-clip:text;color:transparent}
+.copy>p,.section p,details p{color:var(--muted);line-height:1.65}
+.copy>p{font-size:clamp(15px,1.14vw,19px);max-width:440px}
+#ask{margin-top:28px;width:92%;padding:16px 16px 12px;border-radius:14px;border:1px solid #ffffff2d;background:linear-gradient(130deg,#1c1d20,#101114);box-shadow:0 18px 45px #0004;transition:border-color .25s}
+#ask:focus-within{border-color:#efb58899}
+#question{background:none;outline:none;border:0;resize:none;width:100%;font-size:15px;padding:3px;min-height:60px}
+#question::placeholder{color:#99999e}
+.tools{font-size:12px;color:#b5b4ba}
+.tools>span{display:flex;align-items:center;gap:8px}
+.tools i{font:21px Georgia;color:var(--peach)}
+.tools select{border:0;background:#17181b;max-width:140px}
+.gold{background:linear-gradient(120deg,#f6c99e,#e69b60);color:#271a10}
+.chips{margin:13px 0;gap:8px;flex-wrap:wrap}
+.chips button{font-size:12px;color:#bbb9bc;padding:8px 11px;transition:.2s}
+.chips button:hover,.pause:hover,.examples button:hover{color:var(--peach);background:#efb5880d;border-color:#efb58866}
+.field{position:absolute;right:-3%;width:51%;top:6%;height:83%;background:radial-gradient(ellipse,#bc79500c,transparent 69%)}
+#dust{width:100%;height:100%;display:block;touch-action:pan-y}
+.caption,.foot,.eyebrow{font:10px/1.5 Consolas,monospace;color:#99999f;text-transform:uppercase;letter-spacing:1.25px}
+.caption{position:absolute;bottom:2%;right:12%;gap:12px}
+.caption i{height:1px;width:60px;background:#ffffff3b}
+.pause{width:32px;height:32px;color:var(--peach);font-size:12px}
+.foot{position:absolute;bottom:22px;width:100%}
+.foot b{padding:8px 10px;margin-right:10px}
+.section{padding:clamp(70px,9vw,150px) 0;border-top:1px solid var(--rule)}
+.eyebrow{color:var(--peach);margin-bottom:24px}
+.section h2{font-size:clamp(40px,5vw,80px);letter-spacing:-.06em}
+.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:48px}
+.examples button{border:1px solid var(--rule);background:linear-gradient(135deg,#17181c,#0e0f11);border-radius:15px;display:flex;flex-direction:column;text-align:left;gap:20px;padding:28px;transition:.25s}
+.examples svg{width:100%;height:125px;color:#edb387;transition:transform .55s}
+.examples button:hover svg{transform:scale(1.08)}
+.examples strong{font-size:22px;letter-spacing:-.8px;font-weight:500;width:100%}
+.examples strong span{float:right;color:var(--peach)}
+.examples p{font-size:14px}
+.split{display:grid;grid-template-columns:1fr 1.1fr;gap:7%}
+details{border-bottom:1px solid var(--rule);padding:23px 0}
+summary{cursor:pointer;list-style:none;font-size:18px;letter-spacing:-.5px}
+summary::after{content:'+';color:var(--peach);float:right}
+details[open] summary::after{content:'−'}
+details p{padding:15px 22px 0 0}
+footer{border-top:1px solid var(--rule);padding:28px 0}
+dialog{margin:auto;background:#141518;border:1px solid #ffffff26;border-radius:14px;padding:20px;width:min(92%,480px);color:white}
+dialog::backdrop{background:#000a;backdrop-filter:blur(5px)}
+dialog button{display:block;text-align:left;padding:13px;width:100%;border-radius:7px}
+dialog button:hover{background:#ffffff0c;color:var(--peach)}
+dialog input{width:100%;border:1px solid var(--rule);background:#090a0c;border-radius:8px;padding:12px;margin:12px 0}
+#results{max-height:42vh;overflow:auto}
+#closeQuick{width:auto;font-size:20px}
+@keyframes rise{from{opacity:0;transform:translateY(16px)}}
+@media(max-width:920px){.links{display:none}.copy{width:59%}.field{width:46%}.tools{gap:5px}.btn{gap:12px}}
+@media(max-width:740px){
+ .wrap{width:90%}.bar{height:62px}.brand{font-size:21px}.actions{gap:9px}.quick{font-size:0}kbd{font-size:11px}
+ .hero{padding:32px 0 24px;justify-content:flex-start}.copy,#ask{width:100%}
+  .hero h1{font-size:clamp(39px,10.8vw,72px);margin:20px 0}.copy>p{font-size:14px}
+ .field{position:relative;width:100%;right:0;height:clamp(285px,82vw,400px);margin-top:4px}
+ .caption{bottom:0;right:0;font-size:9px}.foot{position:static;margin-top:22px}.foot>span{display:none}
+ .btn{font-size:12px;gap:8px;padding:0 12px;height:38px}.chips button{font-size:11px;padding:7px}
+ .examples,.split{grid-template-columns:1fr;gap:16px}.examples button{padding:20px}.examples svg{height:94px}
+ .tools select{max-width:110px}#ask{padding:12px;margin-top:20px}
+}
 
-  :root {
-    --glass-bg: rgba(255,255,255,0.05);
-    --glass-border: rgba(255,255,255,0.12);
-    --glass-blur: blur(24px);
-    --nexus-cyan: #00e5ff;
-    --nexus-purple: #a855f7;
-    --nexus-blue: #3b82f6;
-    --text-primary: rgba(255,255,255,0.95);
-    --text-secondary: rgba(255,255,255,0.55);
-  }
-
-  html { scroll-behavior: smooth; }
-
-  body {
-    font-family: 'DM Sans', sans-serif;
-    background: #050508;
-    color: var(--text-primary);
-    overflow-x: hidden;
-    cursor: default;
-  }
-
-  #bg-canvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
-
-  .orb {
-    position: fixed;
-    border-radius: 50%;
-    filter: blur(80px);
-    opacity: 0.18;
-    pointer-events: none;
-    z-index: 0;
-    animation: orbFloat 12s ease-in-out infinite;
-  }
-  .orb-1 { width: 600px; height: 600px; background: radial-gradient(circle, #3b82f6, transparent); top: -200px; left: -150px; animation-delay: 0s; }
-  .orb-2 { width: 500px; height: 500px; background: radial-gradient(circle, #a855f7, transparent); top: 20%; right: -100px; animation-delay: -4s; }
-  .orb-3 { width: 400px; height: 400px; background: radial-gradient(circle, #00e5ff, transparent); bottom: 10%; left: 30%; animation-delay: -8s; }
-
-  @keyframes orbFloat {
-    0%, 100% { transform: translate(0, 0) scale(1); }
-    33% { transform: translate(30px, -40px) scale(1.05); }
-    66% { transform: translate(-20px, 30px) scale(0.97); }
-  }
-
-  .grid-overlay {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-      linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
-    background-size: 60px 60px;
-    mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
-  }
-
-  /* NAVBAR */
-  nav {
-    position: fixed;
-    top: 20px;
-    left: 50%;
-    transform: translateX(-50%);
-    z-index: 1000;
-    display: flex;
-    align-items: center;
-    gap: 32px;
-    padding: 12px 28px;
-    background: rgba(10,10,20,0.6);
-    backdrop-filter: blur(30px) saturate(180%);
-    -webkit-backdrop-filter: blur(30px) saturate(180%);
-    border: 1px solid var(--glass-border);
-    border-radius: 100px;
-    transition: all 0.3s ease;
-  }
-  nav:hover { background: rgba(10,10,20,0.8); border-color: rgba(255,255,255,0.2); }
-
-  .nav-logo {
-    font-family: 'Syne', sans-serif;
-    font-weight: 800;
-    font-size: 18px;
-    letter-spacing: -0.5px;
-    background: linear-gradient(135deg, #fff 0%, var(--nexus-cyan) 50%, var(--nexus-purple) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-  }
-
-  .nav-links { display: flex; gap: 24px; }
-  .nav-links a { font-size: 14px; color: var(--text-secondary); text-decoration: none; transition: color 0.2s; }
-  .nav-links a:hover { color: var(--text-primary); }
-
-  .nav-cta {
-    padding: 8px 20px;
-    background: rgba(255,255,255,0.1);
-    border: 1px solid rgba(255,255,255,0.15);
-    border-radius: 100px;
-    font-size: 13px;
-    font-weight: 500;
-    color: white;
-    cursor: pointer;
-    transition: all 0.2s ease;
-    backdrop-filter: blur(10px);
-  }
-  .nav-cta:hover { background: rgba(255,255,255,0.18); border-color: rgba(255,255,255,0.3); transform: translateY(-1px); }
-
-  /* HERO */
-  #landing { position: relative; z-index: 1; min-height: 100vh; }
-
-  .hero {
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    text-align: center;
-    padding: 0 24px;
-    position: relative;
-  }
-
-  .hero-badge {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 6px 16px;
-    background: rgba(0,229,255,0.08);
-    border: 1px solid rgba(0,229,255,0.2);
-    border-radius: 100px;
-    font-size: 12px;
-    font-weight: 500;
-    color: var(--nexus-cyan);
-    letter-spacing: 0.5px;
-    margin-bottom: 32px;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: heroIn 0.8s cubic-bezier(0.16,1,0.3,1) 0.2s forwards;
-  }
-
-  .badge-dot {
-    width: 6px; height: 6px;
-    background: var(--nexus-cyan);
-    border-radius: 50%;
-    animation: pulse 2s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    0%, 100% { opacity: 1; transform: scale(1); }
-    50% { opacity: 0.5; transform: scale(0.8); }
-  }
-
-  .hero-title {
-    font-family: 'Syne', sans-serif;
-    font-size: clamp(56px, 10vw, 120px);
-    font-weight: 800;
-    line-height: 0.92;
-    letter-spacing: -3px;
-    margin-bottom: 28px;
-    opacity: 0;
-    transform: translateY(30px);
-    animation: heroIn 1s cubic-bezier(0.16,1,0.3,1) 0.4s forwards;
-  }
-
-  .hero-title .line-1 { display: block; color: var(--text-primary); }
-  .hero-title .line-2 {
-    display: block;
-    background: linear-gradient(135deg, var(--nexus-cyan) 0%, var(--nexus-blue) 40%, var(--nexus-purple) 100%);
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    background-size: 200% 200%;
-    animation: heroIn 1s cubic-bezier(0.16,1,0.3,1) 0.4s forwards, gradientShift 4s ease-in-out 1.5s infinite;
-  }
-
-  @keyframes gradientShift {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-  }
-
-  .hero-sub {
-    font-size: clamp(16px, 2vw, 20px);
-    color: var(--text-secondary);
-    max-width: 560px;
-    line-height: 1.65;
-    margin-bottom: 48px;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: heroIn 0.9s cubic-bezier(0.16,1,0.3,1) 0.65s forwards;
-  }
-
-  .hero-actions {
-    display: flex;
-    gap: 16px;
-    align-items: center;
-    opacity: 0;
-    transform: translateY(20px);
-    animation: heroIn 0.9s cubic-bezier(0.16,1,0.3,1) 0.85s forwards;
-  }
-
-  @keyframes heroIn { to { opacity: 1; transform: translateY(0); } }
-
-  .btn-primary {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 16px 36px;
-    background: linear-gradient(135deg, var(--nexus-blue), var(--nexus-purple));
-    border: none;
-    border-radius: 100px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 500;
-    color: white;
-    cursor: pointer;
-    transition: all 0.3s cubic-bezier(0.34,1.56,0.64,1);
-    position: relative;
-    overflow: hidden;
-  }
-  .btn-primary::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(135deg, rgba(255,255,255,0.2), transparent);
-    opacity: 0;
-    transition: opacity 0.2s;
-  }
-  .btn-primary:hover { transform: translateY(-3px) scale(1.02); box-shadow: 0 20px 60px rgba(99,102,241,0.5); }
-  .btn-primary:hover::before { opacity: 1; }
-  .btn-primary:active { transform: translateY(0) scale(0.98); }
-
-  .btn-ghost {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    padding: 15px 28px;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 100px;
-    font-family: 'DM Sans', sans-serif;
-    font-size: 15px;
-    font-weight: 400;
-    color: var(--text-secondary);
-    cursor: pointer;
-    backdrop-filter: var(--glass-blur);
-    transition: all 0.25s ease;
-  }
-  .btn-ghost:hover { border-color: rgba(255,255,255,0.25); color: var(--text-primary); background: rgba(255,255,255,0.08); transform: translateY(-2px); }
-
-  .scroll-hint {
-    position: absolute;
-    bottom: 40px;
-    left: 50%;
-    transform: translateX(-50%);
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 8px;
-    opacity: 0;
-    animation: heroIn 0.8s ease 1.8s forwards;
-  }
-  .scroll-hint span { font-size: 11px; letter-spacing: 2px; color: var(--text-secondary); text-transform: uppercase; }
-  .scroll-line {
-    width: 1px; height: 40px;
-    background: linear-gradient(to bottom, rgba(255,255,255,0.4), transparent);
-    animation: scrollPulse 2s ease-in-out infinite;
-  }
-  @keyframes scrollPulse {
-    0%, 100% { opacity: 0.3; transform: scaleY(0.7); }
-    50% { opacity: 1; transform: scaleY(1); }
-  }
-
-  /* FEATURES */
-  .section { padding: 120px 24px; max-width: 1100px; margin: 0 auto; position: relative; z-index: 1; }
-  .section-label { font-size: 12px; font-weight: 500; letter-spacing: 2px; text-transform: uppercase; color: var(--nexus-cyan); margin-bottom: 16px; }
-  .section-title { font-family: 'Syne', sans-serif; font-size: clamp(36px, 5vw, 64px); font-weight: 700; line-height: 1.05; letter-spacing: -1.5px; margin-bottom: 20px; color: var(--text-primary); }
-  .section-sub { font-size: 17px; color: var(--text-secondary); max-width: 480px; line-height: 1.7; margin-bottom: 64px; }
-
-  .features-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-
-  .feature-card {
-    padding: 32px 28px;
-    background: var(--glass-bg);
-    border: 1px solid var(--glass-border);
-    border-radius: 20px;
-    backdrop-filter: var(--glass-blur);
-    transition: all 0.35s cubic-bezier(0.34,1.3,0.64,1);
-    position: relative;
-    overflow: hidden;
-    will-change: transform;
-  }
-  .feature-card::before {
-    content: '';
-    position: absolute;
-    top: 0; left: 0; right: 0;
-    height: 1px;
-    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.15), transparent);
-    opacity: 0;
-    transition: opacity 0.3s;
-  }
-  .feature-card:hover { transform: translateY(-6px); border-color: rgba(255,255,255,0.2); background: rgba(255,255,255,0.07); }
-  .feature-card:hover::before { opacity: 1; }
-  .feature-icon { width: 44px; height: 44px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 20px; margin-bottom: 20px; }
-  .feature-card h3 { font-family: 'Syne', sans-serif; font-size: 18px; font-weight: 600; margin-bottom: 10px; }
-  .feature-card p { font-size: 14px; color: var(--text-secondary); line-height: 1.65; }
-
-  /* STATEMENT */
-  .statement-section { padding: 120px 24px; text-align: center; position: relative; z-index: 1; }
-  .statement-text { font-family: 'Syne', sans-serif; font-size: clamp(32px, 6vw, 72px); font-weight: 700; line-height: 1.1; letter-spacing: -2px; max-width: 900px; margin: 0 auto 48px; }
-  .statement-text .highlight { background: linear-gradient(135deg, var(--nexus-cyan), var(--nexus-purple)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
-
-  /* SCROLL REVEAL */
-  .reveal { opacity: 0; transform: translateY(40px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
-  .reveal.visible { opacity: 1; transform: translateY(0); }
-  .reveal-left { opacity: 0; transform: translateX(-40px); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
-  .reveal-left.visible { opacity: 1; transform: translateX(0); }
-  .reveal-scale { opacity: 0; transform: scale(0.9); transition: opacity 0.8s cubic-bezier(0.16,1,0.3,1), transform 0.8s cubic-bezier(0.16,1,0.3,1); }
-  .reveal-scale.visible { opacity: 1; transform: scale(1); }
-  .delay-1 { transition-delay: 0.1s; }
-  .delay-2 { transition-delay: 0.2s; }
-  .delay-3 { transition-delay: 0.3s; }
-
-  /* CHAT APP */
-  #chat-app { display: none; position: fixed; inset: 0; z-index: 500; background: #050508; }
+/* CHAT APP */
+  #chat-app { display: none; position: fixed; inset: 0; z-index: 500; background: #090a0c; }
   #chat-app.active { display: flex; flex-direction: column; }
 
   .chat-bg { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
@@ -354,7 +125,7 @@
     border-radius: 10px;
     background: linear-gradient(135deg, var(--nexus-blue), var(--nexus-purple));
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif;
+    font-family: 'DM Sans', sans-serif;
     font-weight: 800; font-size: 16px; color: white;
     position: relative; z-index: 0;
     animation: logoMarkGlow 3s ease-in-out infinite;
@@ -377,11 +148,11 @@
   }
   @keyframes rotateBorderMark { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes logoMarkGlow {
-    0%, 100% { box-shadow: 0 0 10px rgba(99,102,241,0.4), 0 0 20px rgba(99,102,241,0.15); }
-    50% { box-shadow: 0 0 18px rgba(168,85,247,0.6), 0 0 36px rgba(0,229,255,0.2); }
+    0%, 100% { box-shadow: 0 0 10px rgba(236,169,119,0.4), 0 0 20px rgba(236,169,119,0.15); }
+    50% { box-shadow: 0 0 18px rgba(236,169,119,0.6), 0 0 36px rgba(236,169,119,0.2); }
   }
 
-  .logo-text { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 18px; background: linear-gradient(135deg, #fff, var(--nexus-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .logo-text { font-family: 'DM Sans', sans-serif; font-weight: 700; font-size: 18px; background: linear-gradient(135deg, #fff, var(--nexus-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 
   .chat-header-actions { display: flex; align-items: center; gap: 10px; }
 
@@ -404,11 +175,11 @@
   .glass-btn:hover svg { opacity: 1; }
   .glass-btn:active { transform: scale(0.96); }
 
-  .glass-btn.home-btn { background: rgba(0,229,255,0.06); border-color: rgba(0,229,255,0.15); color: rgba(0,229,255,0.7); }
-  .glass-btn.home-btn:hover { background: rgba(0,229,255,0.12); border-color: rgba(0,229,255,0.3); color: var(--nexus-cyan); box-shadow: 0 8px 30px rgba(0,229,255,0.15); }
+  .glass-btn.home-btn { background: rgba(236,169,119,0.06); border-color: rgba(236,169,119,0.15); color: rgba(236,169,119,0.7); }
+  .glass-btn.home-btn:hover { background: rgba(236,169,119,0.12); border-color: rgba(236,169,119,0.3); color: var(--nexus-cyan); box-shadow: 0 8px 30px rgba(236,169,119,0.15); }
 
-  .glass-btn.new-chat-btn { background: rgba(99,102,241,0.08); border-color: rgba(99,102,241,0.2); color: rgba(168,85,247,0.8); }
-  .glass-btn.new-chat-btn:hover { background: rgba(99,102,241,0.15); border-color: rgba(168,85,247,0.35); color: var(--nexus-purple); box-shadow: 0 8px 30px rgba(168,85,247,0.2); }
+  .glass-btn.new-chat-btn { background: rgba(236,169,119,0.08); border-color: rgba(236,169,119,0.2); color: rgba(236,169,119,0.8); }
+  .glass-btn.new-chat-btn:hover { background: rgba(236,169,119,0.15); border-color: rgba(236,169,119,0.35); color: var(--nexus-purple); box-shadow: 0 8px 30px rgba(236,169,119,0.2); }
 
   .glass-btn.clear-btn { color: rgba(255,100,100,0.6); border-color: rgba(255,100,100,0.1); background: rgba(255,100,100,0.05); }
   .glass-btn.clear-btn:hover { background: rgba(255,100,100,0.1); border-color: rgba(255,100,100,0.25); color: rgba(255,100,120,0.9); box-shadow: 0 8px 30px rgba(255,60,60,0.15); }
@@ -441,7 +212,7 @@
     border-radius: 20px;
     background: linear-gradient(135deg, var(--nexus-blue), var(--nexus-purple));
     display: flex; align-items: center; justify-content: center;
-    font-family: 'Syne', sans-serif; font-weight: 800; font-size: 30px; color: white;
+    font-family: 'DM Sans', sans-serif; font-weight: 800; font-size: 30px; color: white;
     margin-bottom: 4px;
     position: relative; overflow: hidden;
     animation: logoGlow 3s ease-in-out infinite;
@@ -455,11 +226,11 @@
   }
   @keyframes rotateBorder { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
   @keyframes logoGlow {
-    0%, 100% { box-shadow: 0 0 30px rgba(99,102,241,0.3); }
-    50% { box-shadow: 0 0 60px rgba(168,85,247,0.5), 0 0 100px rgba(99,102,241,0.2); }
+    0%, 100% { box-shadow: 0 0 30px rgba(236,169,119,0.3); }
+    50% { box-shadow: 0 0 60px rgba(236,169,119,0.5), 0 0 100px rgba(236,169,119,0.2); }
   }
 
-  .welcome-title { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 700; background: linear-gradient(135deg, #fff, var(--nexus-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .welcome-title { font-family: 'DM Sans', sans-serif; font-size: 28px; font-weight: 700; background: linear-gradient(135deg, #fff, var(--nexus-cyan)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
   .welcome-sub { font-size: 15px; color: var(--text-secondary); max-width: 360px; line-height: 1.65; }
 
   .welcome-suggestions { display: flex; flex-wrap: wrap; gap: 10px; justify-content: center; margin-top: 8px; }
@@ -488,7 +259,7 @@
     flex-shrink: 0;
     display: flex; align-items: center; justify-content: center;
     font-size: 14px; font-weight: 600;
-    font-family: 'Syne', sans-serif;
+    font-family: 'DM Sans', sans-serif;
   }
   .msg-avatar.user-av { background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.12); color: rgba(255,255,255,0.8); }
   .msg-avatar.ai-av { background: linear-gradient(135deg, var(--nexus-blue), var(--nexus-purple)); color: white; font-size: 13px; }
@@ -503,8 +274,8 @@
   }
 
   .message.user .msg-bubble {
-    background: linear-gradient(135deg, rgba(59,130,246,0.25), rgba(168,85,247,0.25));
-    border: 1px solid rgba(99,102,241,0.25);
+    background: linear-gradient(135deg, rgba(236,169,119,0.25), rgba(236,169,119,0.25));
+    border: 1px solid rgba(236,169,119,0.25);
     color: var(--text-primary);
   }
   .message.ai .msg-bubble {
@@ -527,7 +298,7 @@
   .msg-bubble h3 { font-size: 15px; font-weight: 600; margin: 12px 0 4px; color: rgba(255,255,255,0.95); }
   .msg-bubble strong { color: rgba(255,255,255,0.95); font-weight: 600; }
   .msg-bubble em { color: rgba(255,255,255,0.8); font-style: italic; }
-  .msg-bubble code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 12.5px; color: #00e5ff; }
+  .msg-bubble code { background: rgba(255,255,255,0.08); padding: 2px 6px; border-radius: 4px; font-family: monospace; font-size: 12.5px; color: #f6be94; }
   .msg-bubble p { margin: 4px 0; line-height: 1.65; color: rgba(255,255,255,0.82); }
   .msg-bubble p:first-child { margin-top: 0; }
   .msg-bubble p:last-child { margin-bottom: 0; }
@@ -573,7 +344,7 @@
   .news-card:hover { transform: translateY(-4px); border-color: rgba(255,255,255,0.2); }
   .news-card h4 { font-size: 13.5px; font-weight: 600; margin: 0 0 8px; line-height: 1.45; color: rgba(255,255,255,0.9); }
   .news-card p { font-size: 12px; color: rgba(255,255,255,0.5); margin: 0 0 12px; line-height: 1.55; }
-  .news-card span { font-size: 11px; color: #00e5ff; letter-spacing: 0.3px; }
+  .news-card span { font-size: 11px; color: #f6be94; letter-spacing: 0.3px; }
 
   /* Sidebar */
   .chat-sidebar {
@@ -593,7 +364,7 @@
 
   .try-header { display: flex; align-items: center; gap: 8px; padding: 2px 6px 14px; }
   .try-header-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--nexus-cyan); animation: pulse 2s ease-in-out infinite; flex-shrink: 0; }
-  .try-header h3 { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; background: linear-gradient(135deg, #fff 0%, var(--nexus-cyan) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+  .try-header h3 { font-family: 'DM Sans', sans-serif; font-size: 13px; font-weight: 700; background: linear-gradient(135deg, #fff 0%, var(--nexus-cyan) 100%); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
 
   .sidebar-section-label { font-size: 10px; font-weight: 600; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.25); padding: 10px 6px 5px; margin-top: 2px; }
   .sidebar-category { margin-bottom: 2px; }
@@ -650,7 +421,7 @@
     transition: border-color 0.2s, box-shadow 0.2s;
     max-width: 800px; margin: 0 auto;
   }
-  .input-wrapper:focus-within { border-color: rgba(99,102,241,0.4); box-shadow: 0 0 0 4px rgba(99,102,241,0.08); }
+  .input-wrapper:focus-within { border-color: rgba(236,169,119,0.4); box-shadow: 0 0 0 4px rgba(236,169,119,0.08); }
 
   .chat-input {
     flex: 1; background: none; border: none; outline: none;
@@ -671,23 +442,13 @@
     transition: all 0.22s cubic-bezier(0.34,1.4,0.64,1);
     flex-shrink: 0;
   }
-  .send-btn:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 6px 20px rgba(99,102,241,0.5); }
+  .send-btn:hover { transform: scale(1.1) rotate(5deg); box-shadow: 0 6px 20px rgba(236,169,119,0.5); }
   .send-btn:active { transform: scale(0.95); }
   .send-btn svg { color: white; width: 16px; height: 16px; }
 
   .input-hint { text-align: center; font-size: 11px; color: rgba(255,255,255,0.2); margin-top: 10px; letter-spacing: 0.3px; }
 
-  .divider { width: 100%; height: 1px; background: linear-gradient(90deg, transparent, var(--glass-border), transparent); margin: 0 auto; position: relative; z-index: 1; }
-
-  /* Page transitions */
-  .page-transition { position: fixed; inset: 0; z-index: 999; background: #050508; transform: translateY(-100%); transition: transform 0.6s cubic-bezier(0.87,0,0.13,1); pointer-events: none; }
-  .page-transition.entering { transform: translateY(0); }
-  .page-transition.leaving { transform: translateY(100%); }
-
   @media (max-width: 768px) {
-    nav { padding: 10px 16px; gap: 16px; top: 12px; }
-    .nav-links { display: none; }
-    .features-grid { grid-template-columns: 1fr; }
     .chat-header { padding: 12px 16px; }
     .chat-messages { padding: 20px 16px; }
     .chat-input-area { padding: 16px 16px 24px; }
@@ -695,122 +456,78 @@
     .glass-btn { padding: 9px 12px; }
     .chat-sidebar { display: none; }
   }
+
+[hidden]{display:none!important}
+#chat-app.active{animation:rise .32s ease-out}
+.chat-main{min-width:0}
+.chat-header,.chat-input-area,.chat-sidebar{background:#101113}
+.logo-mark,.welcome-logo,.send-btn,.msg-avatar.ai-av{background:linear-gradient(125deg,#ffdbb7,#db9361);color:#24170e;animation:none;box-shadow:none}
+.logo-mark:before,.welcome-logo:before{display:none}
+.input-hint{color:#969599}
+.msg-bubble{overflow-wrap:anywhere}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+#webMode {font-size:12px;border:1px solid #ffffff35;border-radius:18px;padding:7px 13px;margin:0 0 9px;color:#ddd}
+#webMode[aria-pressed=true]{color:#151515;background:var(--peach)}
+.news-card {display:block}
 </style>
 </head>
 <body>
-
-<div class="page-transition" id="pageTransition"></div>
-
-<div class="orb orb-1"></div>
-<div class="orb orb-2"></div>
-<div class="orb orb-3"></div>
-<div class="grid-overlay"></div>
-
-<!-- NAVBAR -->
-<nav id="mainNav">
-  <span class="nav-logo">Nexus AI</span>
-  <div class="nav-links">
-    <a href="#features">Features</a>
-    <a href="#about">About</a>
-  </div>
-  <button class="nav-cta" onclick="openChat()">Launch Chat →</button>
-</nav>
-
-<!-- LANDING -->
-<div id="landing">
-  <section class="hero">
-    <div class="hero-badge">
-      <span class="badge-dot"></span>
-      Powered by Meta · Llama 3.1
-    </div>
-    <h1 class="hero-title">
-      <span class="line-1">Think beyond</span>
-      <span class="line-2">the limits</span>
-    </h1>
-    <p class="hero-sub">Nexus AI brings you real-time intelligence, memory-aware conversations, and live web search — all wrapped in one seamless interface.</p>
-    <div class="hero-actions">
-      <button class="btn-primary" onclick="openChat()">
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
-        Start chatting
-      </button>
-      <button class="btn-ghost" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">
-        See features
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 5v14M5 12l7 7 7-7"/></svg>
-      </button>
-    </div>
-    <div class="scroll-hint">
-      <span>Scroll</span>
-      <div class="scroll-line"></div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section class="section" id="features">
-    <p class="section-label reveal">Capabilities</p>
-    <h2 class="section-title reveal delay-1">Built for the way<br/>you actually think</h2>
-    <p class="section-sub reveal delay-2">Not just answers — context, memory, and real-time insight working together.</p>
-    <div class="features-grid">
-      <div class="feature-card reveal delay-1">
-        <div class="feature-icon" style="background: rgba(0,229,255,0.1);">🧠</div>
-        <h3>Memory-aware</h3>
-        <p>Nexus remembers your name, preferences, and conversation history — every session feels like a continuation, not a restart.</p>
-      </div>
-      <div class="feature-card reveal delay-2">
-        <div class="feature-icon" style="background: rgba(168,85,247,0.1);">🌐</div>
-        <h3>Live web search</h3>
-        <p>Trigger real-time searches for news, stocks, markets, and trends. Nexus pulls fresh data so you're never working with stale information.</p>
-      </div>
-      <div class="feature-card reveal delay-3">
-        <div class="feature-icon" style="background: rgba(59,130,246,0.1);">⚡</div>
-        <h3>Ultra-fast responses</h3>
-        <p>Optimized for speed without sacrificing depth. Get clear, concise answers in seconds — not minutes.</p>
-      </div>
-    </div>
-  </section>
-
-  <div class="divider"></div>
-
-  <section class="statement-section" id="about">
-    <p class="section-label reveal">The vision</p>
-    <h2 class="statement-text reveal delay-1">
-      AI that <span class="highlight">listens</span>,<br/>
-      <span class="highlight">remembers</span>, and<br/>
-      actually <span class="highlight">helps</span>.
-    </h2>
-    <p class="section-sub reveal delay-2" style="margin: 0 auto 48px; text-align: center;">Nexus AI isn't just a chatbot. It's a thinking partner that adapts to you — understanding context, surfacing relevant information, and growing smarter with every conversation.</p>
-    <div class="reveal delay-3">
-      <button class="btn-primary" onclick="openChat()">
-        Try Nexus AI free
-        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
-      </button>
-    </div>
-  </section>
+<nav id="mainNav"><div class="wrap bar">
+<a class="brand" href="#home"><svg viewBox="0 0 30 30" aria-hidden="true"><path d="M1 26V4h6l15 22h-7L7 14v12zM11 4h7l5 8V4h6v22h-3z"/></svg>Nexus AI</a>
+<div class="links"><a href="#home">Overview</a><a href="#examples">Use cases</a><a href="#faq">FAQs</a></div>
+<div class="actions"><button class="quick" onclick="showQuick()" aria-label="Quick actions">Quick actions <kbd>Ctrl K</kbd></button><button class="btn" onclick="openChat()">Open chat <span>↗</span></button></div>
+</div></nav>
+<main id="landing">
+<section id="home" class="wrap hero">
+<div class="copy">
+<a class="label" href="#examples"><b>NEXUS / AI</b> Explore the prompt library <span>→</span></a>
+<h1>Ask a question.<br><span>Find your angle.</span></h1>
+<p>Research a market, shape a business idea or draft your next pitch. Start with a question and build on the answer.</p>
+<form id="ask">
+<textarea id="question" rows="2" aria-label="Ask Nexus AI" placeholder="What would you like to explore?" required></textarea>
+<div class="tools"><span><i>✧</i><select id="styleChoice" aria-label="Answer style"><option value="">Default style</option><option value="Keep the answer concise.">Concise</option><option value="Explain step by step.">Step by step</option><option value="Answer in a structured list.">Bullet points</option></select></span>
+<button class="btn gold">Ask Nexus <span>→</span></button></div>
+</form>
+<div class="chips"><button data-pick="0">✧ &nbsp; Startup idea</button><button data-pick="1">◎ &nbsp; Tech news</button><button data-pick="2">✎ &nbsp; Write a pitch</button></div>
 </div>
+<div class="field"><canvas id="dust" aria-hidden="true"></canvas><div class="caption"><span id="phase">01 / Signal</span><i></i><button class="pause" aria-label="Pause motion" title="Pause motion">Ⅱ</button></div></div>
+<div class="foot"><a href="#examples"><b>↓</b> Explore use cases</a><span>✳ &nbsp; Nexus AI</span></div>
+</section>
+<section id="examples" class="section wrap"><div class="eyebrow">01 / Use cases</div>
+<h2>Start with <span>a better question.</span></h2>
+<div class="examples">
+<button data-pick="0"><svg aria-hidden="true" viewBox="0 0 240 120"></svg><strong>Plan a launch <span>↗</span></strong><p>How can I validate a startup idea before spending money on development?</p></button>
+<button data-pick="1"><svg aria-hidden="true" viewBox="0 0 240 120"></svg><strong>Catch up on tech <span>↗</span></strong><p>What are the latest developments in AI and robotics?</p></button>
+<button data-pick="2"><svg aria-hidden="true" viewBox="0 0 240 120"></svg><strong>Draft a pitch <span>↗</span></strong><p>Write a short pitch for a tool that helps small businesses manage invoices.</p></button>
+</div></section>
+<section id="faq" class="section wrap split"><div><div class="eyebrow">02 / FAQs</div><h2>Good to <span>know.</span></h2></div><div>
+<details open><summary>How do I start?</summary><p>Type a question above or choose an example. Edit the prompt, pick an answer style and press Enter to send. Shift + Enter adds a new line.</p></details>
+<details><summary>How do I find recent stories?</summary><p>Choose Web search in chat, type /search followed by a topic, or ask for the latest news. When results are available, Nexus shows article cards that link to the original sources.</p></details>
+<details><summary>Does Nexus remember conversations?</summary><p>Nexus uses the last eight exchanges and your preferred name from this conversation. Reloading keeps this context. New chat starts fresh. Clear deletes the current conversation from the database.</p></details>
+<details><summary>Can I return to a chat?</summary><p>Choose Home, then Open chat to return to the conversation while this page stays open.</p></details>
+</div></section>
+<footer><div class="wrap"><a href="#home">Nexus AI ↑</a><button class="btn gold" onclick="openChat()">Start chatting ↗</button></div></footer>
+</main>
+<dialog id="palette" aria-label="Quick actions"><div class="tools">Quick actions<button id="closeQuick" aria-label="Close">×</button></div>
+<input id="filter" placeholder="Search prompts…" aria-label="Search prompts" autofocus><div id="results"></div></dialog>
 
 <!-- CHAT APP -->
 <div id="chat-app">
-  <div class="chat-bg">
-    <div class="orb" style="width:400px;height:400px;background:radial-gradient(circle,#3b82f6,transparent);top:-100px;left:-100px;opacity:0.12;"></div>
-    <div class="orb" style="width:350px;height:350px;background:radial-gradient(circle,#a855f7,transparent);bottom:0;right:-80px;opacity:0.12;animation-delay:-5s;"></div>
-    <div class="grid-overlay"></div>
-  </div>
-
   <div class="chat-header">
     <div class="chat-logo">
       <div class="logo-mark">N</div>
       <span class="logo-text">Nexus AI</span>
     </div>
     <div class="chat-header-actions">
-      <button class="glass-btn home-btn" onclick="goHome()">
+      <button class="glass-btn home-btn" onclick="goHome()" aria-label="Home">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Home</span>
       </button>
-      <button class="glass-btn new-chat-btn" onclick="newChat()">
+      <button class="glass-btn new-chat-btn" onclick="newChat()" aria-label="New chat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
         <span>New chat</span>
       </button>
-      <button class="glass-btn clear-btn" onclick="clearChat()">
+      <button class="glass-btn clear-btn" onclick="clearChat()" aria-label="Clear chat">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/><path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2"/></svg>
         <span>Clear</span>
       </button>
@@ -921,16 +638,17 @@
       </div>
 
       <div class="chat-input-area">
+        <button id="webMode" aria-pressed="false" onclick="toggleWeb()">◎ Web search</button>
         <div class="input-wrapper">
           <textarea
             class="chat-input"
-            id="chatInput"
+            id="chatInput" aria-label="Message Nexus AI"
             placeholder="Message Nexus AI..."
             rows="1"
             onkeydown="handleKey(event)"
             oninput="autoResize(this)"
           ></textarea>
-          <button class="send-btn" onclick="sendMessage()">
+          <button class="send-btn" aria-label="Send message" onclick="sendMessage()">
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
           </button>
         </div>
@@ -940,70 +658,164 @@
   </div>
 </div>
 
+
 <script>
-  const API_URL =
-  window.location.hostname === "localhost"
-    ? "http://127.0.0.1:8000/chat"
-    : "https://your-render-url.onrender.com/chat";
+const $ = id => document.getElementById(id);
+let conversationId = localStorage.getItem('nexusConversation') || crypto.randomUUID();
+function saveConversation(id) {
+  conversationId = id;
+  localStorage.setItem('nexusConversation',id);
+}
+saveConversation(conversationId);
+const API_URL = ['localhost','127.0.0.1',''].includes(location.hostname)
+  ? 'http://127.0.0.1:8000/chat' : '/chat';
 
-  // ── Sidebar toggle ──────────────────────────────────────────
-  function toggleCat(header) {
-    header.closest('.sidebar-category').classList.toggle('open');
+function toggleCat(header) { header.closest('.sidebar-category').classList.toggle('open'); }
+function firePrompt(btn) {
+  if(isTyping) return;
+  $('chatInput').value=btn.textContent.trim();
+  sendMessage();
+}
+function openChat(){
+  $('landing').hidden=true;
+  $('mainNav').hidden=true;
+  $('chat-app').classList.add('active');
+  $('chatInput').focus({preventScroll:true});
+}
+function goHome(){
+  $('chat-app').classList.remove('active');
+  $('landing').hidden=false;
+  $('mainNav').hidden=false;
+  window.scrollTo(0,0);
+  resizeField();
+}
+function draft(text){
+  if($('chat-app').classList.contains('active')){
+    $('chatInput').value=text;
+    autoResize($('chatInput'));
+    $('chatInput').focus();
+  }else{
+    $('question').value=text;
+    $('question').focus({preventScroll:true});
+    $('ask').scrollIntoView({block:'center'});
   }
-
-  function firePrompt(btn) {
-    const input = document.getElementById('chatInput');
-    input.value = btn.textContent.trim();
-    autoResize(input);
-    sendMessage();
+}
+const prompts=Array.from(document.querySelectorAll('.examples p,.prompt-btn'),el=>el.textContent.trim());
+document.querySelectorAll('[data-pick]').forEach(btn=>btn.onclick=()=>draft(prompts[Number(btn.dataset.pick)]));
+$('ask').onsubmit=e=>{
+  e.preventDefault();
+  const message=$('question').value.trim();
+  if(!message) return $('question').focus();
+  openChat();
+  if(isTyping) return;
+  $('chatInput').value=[message,$('styleChoice').value].filter(Boolean).join('\n');
+  $('question').value='';
+  sendMessage();
+};
+$('question').onkeydown=e=>{
+  if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();$('ask').requestSubmit()}
+};
+function filterActions(){
+  $('results').replaceChildren();
+  for(const text of ['Open chat',...prompts]){
+    if(!text.toLowerCase().includes($('filter').value.toLowerCase())) continue;
+    const item=document.createElement('button');
+    item.textContent=text;
+    item.onclick=()=>{$('palette').close();text==='Open chat'?openChat():draft(text)};
+    $('results').append(item);
   }
+  if(!$('results').childElementCount) $('results').textContent='No matching prompts.';
+}
+function showQuick(){
+  $('filter').value='';filterActions();$('palette').showModal();$('filter').focus();
+}
+$('closeQuick').onclick=()=>$('palette').close();
+$('filter').oninput=filterActions;
+$('filter').onkeydown=e=>{if(e.key==='Enter') $('results').querySelector('button')?.click()};
+document.addEventListener('keydown', e=>{
+  if((e.metaKey||e.ctrlKey)&&e.key.toLowerCase()==='k'){
+    e.preventDefault();
+    if(!$('palette').open)showQuick();
+  }
+});
+document.querySelectorAll('.examples svg').forEach((art,i)=>{
+  for(let j=0;j<28;j++){
+    const line=document.createElementNS('http://www.w3.org/2000/svg','ellipse');
+    const a=j/27;
+    line.setAttribute('cx',i===0?55+130*a:120);
+    line.setAttribute('cy',i===2?15+90*a:60);
+    line.setAttribute('rx',i===2?39+24*Math.sin(a*6):i===0?25:54);
+    line.setAttribute('ry',i===2?12:49);
+    line.setAttribute('transform','rotate('+(i===1?j*6.5:i===0?-9:0)+' 120 60)');
+    if(i===1)line.setAttribute('ry',20);
+    line.setAttribute('fill','none');line.setAttribute('stroke','currentColor');
+    line.setAttribute('opacity',.18+a*.62);line.setAttribute('stroke-width','.8');
+    art.append(line);
+  }
+});
 
-  // ── Scroll reveal ───────────────────────────────────────────
-  const observer = new IntersectionObserver((entries) => {
-    entries.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); }
-    });
-  }, { threshold: 0.12 });
-  document.querySelectorAll('.reveal, .reveal-left, .reveal-scale').forEach(el => observer.observe(el));
-
-  // ── Parallax orbs ───────────────────────────────────────────
-  document.addEventListener('mousemove', (e) => {
-    const x = (e.clientX / window.innerWidth - 0.5) * 40;
-    const y = (e.clientY / window.innerHeight - 0.5) * 40;
-    document.querySelectorAll('.orb-1, .orb-2, .orb-3').forEach((orb, i) => {
-      const f = (i + 1) * 0.3;
-      orb.style.transform = `translate(${x * f}px, ${y * f}px)`;
-    });
+// Points on a rotating sphere fold into a torus as the page scrolls.
+const canvas=$('dust'),ctx=canvas.getContext('2d'),pause=document.querySelector('.pause');
+const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+let paused=reduced.matches,visible=true,frame=0,clock=0,last=0,dx=0,dy=0;
+const dots=Array.from({length:2450},(_,i)=>{
+  const y=1-2*(i+.5)/2450, a=i*2.399963, b=i*1.057;
+  const r=Math.sqrt(1-y*y), jitter=.87+.14*Math.sin(i*334.5);
+  return [r*Math.cos(a)*jitter,y*jitter,r*Math.sin(a)*jitter,
+    (.74+.25*Math.cos(b))*Math.cos(a),.25*Math.sin(b),(.74+.25*Math.cos(b))*Math.sin(a)];
+});
+function resizeField(){
+  if(!canvas.clientWidth)return;
+  const ratio=Math.min(devicePixelRatio,2);
+  canvas.width=Math.round(canvas.clientWidth*ratio);
+  canvas.height=Math.round(canvas.clientHeight*ratio);
+  drawField();
+}
+function drawField(){
+  const w=canvas.width,h=canvas.height,scale=Math.min(w,h)*.455;
+  const p=paused?0:Math.min(1,Math.max(0,scrollY/(innerHeight*.61)));
+  const blend=p*p*(3-2*p);
+  const a=clock*.00017+dx+blend*1.4,b=.23+dy+.45*blend;
+  const ca=Math.cos(a),sa=Math.sin(a),cb=Math.cos(b),sb=Math.sin(b);
+  ctx.clearRect(0,0,w,h);
+  const name=blend>.5?'02 / Orbit':'01 / Signal';
+  if($('phase').textContent!==name)$('phase').textContent=name;
+  dots.forEach(([x,y,z,u,v,q],i)=>{
+    x+=(u-x)*blend;y+=(v-y)*blend;z+=(q-z)*blend;
+    const X=x*ca-z*sa,Z=x*sa+z*ca,Y=y*cb-Z*sb,depth=y*sb+Z*cb;
+    const k=scale/(1.06-.23*depth), px=w*.5+X*k*1.1, py=h*.47+Y*k;
+    const bright=(depth+1)/2,s=(.55+bright*1.45)*(i%23?1:1.85)*w/630;
+    ctx.fillStyle=i%4===0?'#ffb678':i%3===0?'#fff0db':'#cdc8c6';
+    ctx.globalAlpha=.15+bright*.56+.12*Math.sin(i+clock*.0018);
+    ctx.beginPath();ctx.arc(px,py,s*.54,0,Math.PI*2);ctx.fill();
   });
+}
+function loop(now){
+  frame=0;
+  if(!visible||paused||document.hidden)return;
+  if(now-last>28){clock+=Math.min(60,now-last);last=now;drawField()}
+  frame=requestAnimationFrame(loop);
+}
+function play(){
+  pause.textContent=paused?'▷':'Ⅱ';
+  pause.title=paused?'Play motion':'Pause motion';pause.setAttribute('aria-label',pause.title);
+  if(!frame&&!paused&&visible)frame=requestAnimationFrame(loop);
+}
+pause.onclick=()=>{paused=!paused;play()};
+canvas.onpointermove=e=>{
+  if(paused||e.pointerType==='touch')return;
+  dx=(e.offsetX/canvas.clientWidth-.5)*.65;dy=(e.offsetY/canvas.clientHeight-.5)*.45;
+};
+new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;play()}).observe(canvas);
+new ResizeObserver(resizeField).observe(canvas);
+document.addEventListener('visibilitychange',play);
+resizeField();play();
 
-  // ── Page transitions ────────────────────────────────────────
-  function openChat() {
-    const overlay = document.getElementById('pageTransition');
-    overlay.classList.add('entering');
-    setTimeout(() => {
-      document.getElementById('landing').style.display = 'none';
-      document.getElementById('mainNav').style.display = 'none';
-      document.getElementById('chat-app').classList.add('active');
-      overlay.classList.remove('entering');
-      overlay.classList.add('leaving');
-      setTimeout(() => overlay.classList.remove('leaving'), 700);
-    }, 400);
-  }
-
-  function goHome() {
-    const overlay = document.getElementById('pageTransition');
-    overlay.classList.add('entering');
-    setTimeout(() => {
-      document.getElementById('chat-app').classList.remove('active');
-      document.getElementById('landing').style.display = 'block';
-      document.getElementById('mainNav').style.display = 'flex';
-      overlay.classList.remove('entering');
-      overlay.classList.add('leaving');
-      setTimeout(() => overlay.classList.remove('leaving'), 700);
-    }, 400);
-  }
-
-  // ── Markdown parser ─────────────────────────────────────────
+function escapeText(value){
+  const node=document.createElement('span');
+  node.textContent=String(value);
+  return node.innerHTML;
+}
   function inlineMarkdown(text) {
     return text
       .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>')
@@ -1100,6 +912,7 @@
   }
 
   function addMessage(text, role) {
+    text = escapeText(text);
     hideWelcome();
     const container = document.getElementById('chatMessages');
     const msg = document.createElement('div');
@@ -1142,7 +955,7 @@
     topRow.className = 'msg-top-row';
     topRow.innerHTML = `
       <div class="msg-avatar ai-av">N</div>
-      <span style="font-size:13px;color:rgba(255,255,255,0.45);align-self:center;">Here's the latest news</span>
+      <span style="font-size:13px;color:rgba(255,255,255,0.45);align-self:center;">Web results</span>
     `;
     msg.appendChild(topRow);
 
@@ -1151,14 +964,17 @@
     scrollRow.className = 'news-scroll-row';
 
     articles.forEach(article => {
-      const card = document.createElement('div');
+      const card = document.createElement('a');
       card.className = 'news-card';
       card.innerHTML = `
-        <h4>${article.title || 'No title'}</h4>
-        <p>${article.snippet || ''}</p>
+        <h4>${escapeText(article.title || 'No title')}</h4>
+        <p>${escapeText(article.snippet || '')}</p>
         <span>Click to read →</span>
       `;
-      card.onclick = () => { if (article.link) window.open(article.link, '_blank'); };
+      if (!/^https?:\/\//i.test(article.link)) return;
+      card.href=article.link;
+      card.target='_blank';
+      card.rel='noopener noreferrer';
       scrollRow.appendChild(card);
     });
 
@@ -1193,6 +1009,13 @@
   }
 
   // ── Send message ────────────────────────────────────────────
+  function toggleWeb(){
+    const btn=$('webMode');
+    const enabled=btn.getAttribute('aria-pressed')!=='true';
+    btn.setAttribute('aria-pressed', String(enabled));
+    btn.textContent=enabled?'◎ Web search on':'◎ Web search';
+    $('chatInput').focus();
+  }
   async function sendMessage() {
   if (isTyping) return;
 
@@ -1213,7 +1036,8 @@
       headers: {
         'Content-Type': 'application/json'
       },
-      body: JSON.stringify({ message: text })
+      body: JSON.stringify({ message: text, conversation_id: conversationId,
+        search: $('webMode').getAttribute('aria-pressed')==='true' })
     });
 
     const data = await res.json();
@@ -1249,15 +1073,17 @@
     console.error("Fetch error:", err);
 
     addMessage(
-      "⚠️ Backend not reachable.\nMake sure server is running on port 8000.",
+      "⚠️ Backend not reachable.\nCheck your connection and try again.",
       'ai'
     );
+  } finally {
+    isTyping = false;
+    removeTyping();
   }
-
-  isTyping = false;
 }
   // ── Clear / New chat ────────────────────────────────────────
-  function clearChat() {
+  function resetView() {
+    if (isTyping) return;
     document.getElementById('chatMessages').innerHTML = `
       <div class="welcome-state" id="welcomeState">
         <div class="welcome-logo">N</div>
@@ -1272,7 +1098,27 @@
       </div>`;
   }
 
-  function newChat() { clearChat(); }
+  function newChat(){
+    if(isTyping) return;
+    saveConversation(crypto.randomUUID());
+    resetView();
+    if($('webMode').getAttribute('aria-pressed')==='true') toggleWeb();
+    $('chatInput').value='';
+    $('chatInput').focus();
+  }
+  async function clearChat(){
+    if(isTyping || !confirm('Delete this conversation and its saved memory?')) return;
+    isTyping=true;
+    try{
+      const res=await fetch(API_URL,{method:'DELETE',headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({conversation_id:conversationId})});
+      if(!res.ok) throw new Error();
+    }catch{
+      alert('Could not clear saved memory. Please retry.');
+      return;
+    }finally{isTyping=false}
+    newChat();
+  }
 </script>
 </body>
 </html>
